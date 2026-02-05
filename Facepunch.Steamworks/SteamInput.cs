@@ -22,6 +22,7 @@ namespace Steamworks
 		internal const int STEAM_CONTROLLER_MAX_COUNT = 16;
 
 
+		public static void Init(bool idk) => Internal.Init( idk );
 		/// <summary>
 		/// You shouldn't really need to call this because it gets called by <see cref="SteamClient.RunCallbacks"/>
 		/// but Valve think it might be a nice idea if you call it right before you get input info -
