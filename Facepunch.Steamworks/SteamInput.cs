@@ -73,6 +73,20 @@ namespace Steamworks
             return Internal.GetGlyphForActionOrigin_Legacy(origin);
         }
 
+        public static InputActionOrigin GetDigitalActionOrigin( Controller controller, string action )
+        {
+	        InputActionOrigin origin = InputActionOrigin.None;
+
+	        Internal.GetDigitalActionOrigins(
+		        controller.Handle,
+		        Internal.GetCurrentActionSet(controller.Handle),
+		        GetDigitalActionHandle(action),
+		        ref origin
+	        );
+
+	        return origin;
+        }
+
 
 		/// <summary>
 		/// Return an absolute path to the PNG image glyph for the provided digital action name. The current
