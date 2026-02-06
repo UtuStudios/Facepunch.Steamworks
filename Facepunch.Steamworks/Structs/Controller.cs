@@ -25,11 +25,13 @@ namespace Steamworks
 		{
 			set => SteamInput.Internal.ActivateActionSet( Handle, SteamInput.Internal.GetActionSetHandle( value ) );
 		}
-
+		
+		public void ActivateActionSet(string actionSet) => SteamInput.Internal.ActivateActionSet( Handle, SteamInput.Internal.GetActionSetHandle( actionSet ) );
 		public void DeactivateLayer( string layer ) => SteamInput.Internal.DeactivateActionSetLayer( Handle, SteamInput.Internal.GetActionSetHandle( layer ) );
 		public void ActivateLayer( string layer ) => SteamInput.Internal.ActivateActionSetLayer( Handle, SteamInput.Internal.GetActionSetHandle( layer ) );
 		public void ClearLayers() => SteamInput.Internal.DeactivateAllActionSetLayers( Handle );
 
+		public void ShowBindingPanel() => SteamInput.Internal.ShowBindingPanel( Handle );
 
 		/// <summary>
 		/// Returns the current state of the supplied digital game action

@@ -51,8 +51,9 @@ namespace Steamworks
 			}
 		}
 
+		public static bool SetInputActionManifestFilePath( string pchInputActionManifestAbsolutePath ) => Internal.SetInputActionManifestFilePath( pchInputActionManifestAbsolutePath );
 
-        /// <summary>
+		/// <summary>
         /// Return an absolute path to the PNG image glyph for the provided digital action name. The current
         /// action set in use for the controller will be used for the lookup. You should cache the result and
         /// maintain your own list of loaded PNG assets.
@@ -64,32 +65,45 @@ namespace Steamworks
         {
             InputActionOrigin origin = InputActionOrigin.None;
 
-            Internal.GetDigitalActionOrigins(
+            var origins = Internal.GetDigitalActionOrigins(
                 controller.Handle,
                 Internal.GetCurrentActionSet(controller.Handle),
-                GetDigitalActionHandle(action),
-                ref origin
-            );
+                GetDigitalActionHandle(action));
 
+            // TODO: make use of all origin results
+            if ( origins.Length > 0 )
+            { 
+	            origin = origins[0];
+            }
+            
             return Internal.GetGlyphForActionOrigin_Legacy(origin);
         }
 
         public static InputActionOrigin GetDigitalActionOrigin( Controller controller, string action )
         {
 	        InputActionOrigin origin = InputActionOrigin.None;
-
+	        
+	        var origins = Internal.GetDigitalActionOrigins(
+		        controller.Handle,
+		        Internal.GetCurrentActionSet(controller.Handle),
+		        GetDigitalActionHandle(action));
+	        
+	        // TODO: make use of all origin results
+	        if ( origins.Length > 0 )
+	        { 
+		        origin = origins[0];
+	        }
+	        
+	        return origin;
+        }
+        
+        public static Span<InputActionOrigin> GetInputActionOrigins( Controller controller, string action ) =>
 	        Internal.GetDigitalActionOrigins(
 		        controller.Handle,
 		        Internal.GetCurrentActionSet(controller.Handle),
-		        GetDigitalActionHandle(action),
-		        ref origin
-	        );
-
-	        return origin;
-        }
-
-
-		/// <summary>
+		        GetDigitalActionHandle(action));
+        
+        /// <summary>
 		/// Return an absolute path to the PNG image glyph for the provided digital action name. The current
 		/// action set in use for the controller will be used for the lookup. You should cache the result and
 		/// maintain your own list of loaded PNG assets.
@@ -98,8 +112,14 @@ namespace Steamworks
 		{
 			InputActionOrigin origin = InputActionOrigin.None;
 
-			Internal.GetDigitalActionOrigins( controller.Handle, Internal.GetCurrentActionSet( controller.Handle ), GetDigitalActionHandle( action ), ref origin );
+			var origins = Internal.GetDigitalActionOrigins( controller.Handle, Internal.GetCurrentActionSet( controller.Handle ), GetDigitalActionHandle( action ) );
 
+			// TODO: make use of all origin results
+			if ( origins.Length > 0 )
+			{ 
+				origin = origins[0];
+			}
+			
 			return Internal.GetGlyphPNGForActionOrigin( origin, size, 0 );
 		}
 
@@ -112,8 +132,14 @@ namespace Steamworks
 		{
 			InputActionOrigin origin = InputActionOrigin.None;
 
-			Internal.GetDigitalActionOrigins( controller.Handle, Internal.GetCurrentActionSet( controller.Handle ), GetDigitalActionHandle( action ), ref origin );
+			var origins = Internal.GetDigitalActionOrigins( controller.Handle, Internal.GetCurrentActionSet( controller.Handle ), GetDigitalActionHandle( action ) );
 
+			// TODO: make use of all origin results
+			if ( origins.Length > 0 )
+			{ 
+				origin = origins[0];
+			}
+			
 			return Internal.GetGlyphSVGForActionOrigin( origin, 0 );
 		}
 
